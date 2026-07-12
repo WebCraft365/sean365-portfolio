@@ -395,6 +395,94 @@ footer{
   .reveal{opacity:1;transform:none}
   .player{transform:translate(-50%,-50%) scale(1)!important}
 }
+/* ── PANEL EXTRAS ───────────────────────────────── */
+.panel-meta{
+  display:flex;flex-direction:column;gap:.5rem;
+  margin-top:1rem;padding:1rem;
+  background:rgba(255,255,255,.04);border-radius:8px;
+  border:1px solid rgba(255,255,255,.07);
+}
+.panel-meta-row{display:flex;flex-direction:column;gap:.2rem}
+.panel-meta-label{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.panel-meta-val{font-size:.85rem;color:var(--body);line-height:1.5}
+.panel-prompt-block{
+  margin-top:1rem;border-radius:10px;overflow:hidden;
+  border:1px solid rgba(99,102,241,.3);
+}
+.panel-prompt-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.6rem .9rem;
+  background:rgba(99,102,241,.12);
+  border-bottom:1px solid rgba(99,102,241,.2);
+}
+.panel-prompt-label{
+  display:flex;align-items:center;gap:.4rem;
+  font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:#818CF8;font-weight:600;
+}
+.panel-copy-btn{
+  display:flex;align-items:center;gap:.35rem;
+  padding:.3rem .7rem;border-radius:5px;
+  border:1px solid rgba(99,102,241,.4);
+  background:rgba(99,102,241,.15);
+  color:#A5B4FC;font-size:.72rem;font-family:var(--font-b);font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+.panel-copy-btn:hover{background:rgba(99,102,241,.35);border-color:#6366F1}
+.panel-copy-btn.copied{background:rgba(34,211,149,.15);border-color:#22D395;color:#22D395}
+.panel-prompt-text{
+  padding:.9rem;
+  font-size:.82rem;color:rgba(208,208,232,.75);
+  line-height:1.7;margin:0;
+  font-family:var(--font-b);
+  background:rgba(0,0,0,.25);
+}
+
+/* ── PRINT / PDF ─────────────────────────────────── */
+.btn-pdf{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.65rem 1.4rem;border-radius:8px;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.05);
+  color:var(--body);font-family:var(--font-b);font-size:.85rem;font-weight:500;
+  cursor:pointer;transition:all .2s;text-decoration:none;
+}
+.btn-pdf:hover{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.btn-pdf svg{width:15px;height:15px;flex-shrink:0}
+
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body{background:#08080F!important;color:#D0D0E8!important;margin:0;padding:0}
+  nav,#cta,footer,.scroll-hint,.player-wrap,.content-panel,.btn-pdf{display:none!important}
+  section{page-break-inside:avoid;padding:2rem 3rem!important}
+  #hero{padding:3rem 3rem 2rem!important}
+  .hero-eyebrow{font-size:.7rem!important}
+  .hero-num{font-size:7rem!important}
+  .hero-title{font-size:2rem!important}
+  .hero-sub{font-size:.9rem!important}
+  #hook{padding:2rem 3rem!important}
+  .hook-inner{max-width:100%!important}
+  .hook-quote{break-inside:avoid}
+  #breakdown{padding:2rem 3rem!important}
+  .breakdown-card{
+    page-break-inside:avoid;break-inside:avoid;
+    margin-bottom:1.2rem!important;
+    border:1px solid rgba(255,255,255,.15)!important;
+    background:#12121F!important;
+  }
+  .breakdown-card .bc-pts li{color:#D0D0E8!important}
+  .pitch-section-inner,.section-label,.reveal{opacity:1!important;transform:none!important}
+  h1,h2,h3{color:#fff!important}
+  /* pitch printout — show a simple formation diagram */
+  #pitch-section{display:block!important;padding:2rem 3rem!important}
+  #pitch-section .pitch-layout{display:block!important}
+  .pitch-wrap{display:none!important}
+  .content-panel{display:none!important}
+  /* formation summary table instead */
+  .print-formation-summary{display:block!important}
+}
+/* hidden on screen */
+.print-formation-summary{display:none}
 </style>
 </head>
 <body>
@@ -482,6 +570,30 @@ footer{
   </div>
 </section>
 
+<!-- PRINT-ONLY FORMATION SUMMARY (hidden on screen) -->
+<div class="print-formation-summary" style="padding:0 3rem 2rem">
+  <p style="font-family:'Space Grotesk',sans-serif;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#4361EE;margin-bottom:1rem">The Formation</p>
+  <table style="width:100%;border-collapse:collapse;font-family:'Space Grotesk',sans-serif;font-size:.88rem;color:#D0D0E8">
+    <thead><tr style="border-bottom:1px solid rgba(255,255,255,.15)">
+      <th style="text-align:left;padding:.5rem .75rem;color:#fff;font-weight:600">Position</th>
+      <th style="text-align:left;padding:.5rem .75rem;color:#fff;font-weight:600">Role</th>
+      <th style="text-align:left;padding:.5rem .75rem;color:#fff;font-weight:600">Content Type</th>
+      <th style="text-align:left;padding:.5rem .75rem;color:#fff;font-weight:600">Goal</th>
+    </tr></thead>
+    <tbody>
+      <tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:.6rem .75rem;color:#F59E0B;font-weight:600">GK</td><td style="padding:.6rem .75rem">Goalkeeper</td><td style="padding:.6rem .75rem">Profile Optimisation</td><td style="padding:.6rem .75rem">Be findable &amp; trustworthy</td></tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:.6rem .75rem;color:#3B82F6;font-weight:600">LB / RB</td><td style="padding:.6rem .75rem">Full-backs</td><td style="padding:.6rem .75rem">Engagement &amp; Reach</td><td style="padding:.6rem .75rem">Grow the audience</td></tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:.6rem .75rem;color:#3B82F6;font-weight:600">LCB / RCB</td><td style="padding:.6rem .75rem">Centre-backs</td><td style="padding:.6rem .75rem">Trust &amp; Credibility</td><td style="padding:.6rem .75rem">Build authority</td></tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:.6rem .75rem;color:#6366F1;font-weight:600">LDM / RDM</td><td style="padding:.6rem .75rem">Defensive Mids</td><td style="padding:.6rem .75rem">Educational Content</td><td style="padding:.6rem .75rem">Teach &amp; inform</td></tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:.6rem .75rem;color:#A855F7;font-weight:600">LAM</td><td style="padding:.6rem .75rem">Left AM</td><td style="padding:.6rem .75rem">Storytelling</td><td style="padding:.6rem .75rem">Build emotional connection</td></tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:.6rem .75rem;color:#A855F7;font-weight:600">CAM</td><td style="padding:.6rem .75rem">Centre AM</td><td style="padding:.6rem .75rem">Value Content</td><td style="padding:.6rem .75rem">Establish expertise</td></tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:.6rem .75rem;color:#A855F7;font-weight:600">RAM</td><td style="padding:.6rem .75rem">Right AM</td><td style="padding:.6rem .75rem">Entertainment</td><td style="padding:.6rem .75rem">Keep people watching</td></tr>
+      <tr><td style="padding:.6rem .75rem;color:#F43F5E;font-weight:600">ST</td><td style="padding:.6rem .75rem">Striker</td><td style="padding:.6rem .75rem">Sales Content</td><td style="padding:.6rem .75rem">Convert followers to clients</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:1.5rem;font-size:.78rem;color:rgba(208,208,232,.5)">Strategy by sean365 · seanmakonde5@gmail.com · sean365.com</p>
+</div>
+
 <!-- FORMATION BREAKDOWN -->
 <section id="breakdown">
   <div class="section-inner">
@@ -503,6 +615,12 @@ footer{
     <div class="cta-btns reveal reveal-d3">
       <a href="mailto:seanmakonde5@gmail.com" class="btn-fill">Work with sean365 →</a>
       <a href="https://linkedin.com/in/sean-makonde" target="_blank" rel="noopener" class="btn-outline">Connect on LinkedIn</a>
+    </div>
+    <div style="margin-top:1.5rem" class="reveal reveal-d4">
+      <button class="btn-pdf" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download as PDF
+      </button>
     </div>
   </div>
 </section>
@@ -538,7 +656,10 @@ const CONTENT = {
       "WhatsApp button for instant reach",
       "Your location — people want to know you're real"
     ],
-    insight:"Without a goalkeeper, the whole team suffers."
+    insight:"Without a goalkeeper, the whole team suffers.",
+    frequency:"Once — set it up right and maintain it monthly",
+    example:"\"Hi, I'm [Name]. I help [audience] with [problem]. DM me or click the link to get started.\"",
+    prompt:"Write me a compelling Instagram/Facebook bio for my business. My business name is [BUSINESS NAME]. I sell/offer [PRODUCT OR SERVICE]. My ideal customer is [TARGET AUDIENCE]. My unique advantage is [WHAT MAKES YOU DIFFERENT]. Make it under 150 characters, conversational, and end with a clear call to action."
   },
   DEF: {
     group:'BACK FOUR', groupLabel:'Defenders', role:'Visibility Content',
@@ -552,7 +673,10 @@ const CONTENT = {
       "Team activities and your crew",
       "Your business journey — wins and lessons"
     ],
-    insight:"People buy from people. Let them see the human side."
+    insight:"People buy from people. Let them see the human side.",
+    frequency:"2–3× per week — consistency beats perfection",
+    example:"A short video of you packaging an order, or a photo of your workspace with a caption about your day.",
+    prompt:"Write a short, engaging social media caption for a behind-the-scenes post about my business. My business is [BUSINESS TYPE]. Today I'm showing [WHAT YOU'RE DOING — e.g. packaging orders, setting up, a team meeting]. The tone should be warm, human, and relatable. Include a question at the end to encourage comments. Keep it under 150 words."
   },
   DM: {
     group:'DMs', groupLabel:'Defensive Midfielders', role:'Trust Content',
@@ -565,7 +689,10 @@ const CONTENT = {
       "Before and after results",
       "Success stories and transformations"
     ],
-    insight:"Trust is your biggest conversion tool. Build it in public."
+    insight:"Trust is your biggest conversion tool. Build it in public.",
+    frequency:"1–2× per week — every doubt your audience has needs an answer",
+    example:"Share a WhatsApp screenshot (with permission) of a happy customer, or repost a Google review with a short thank-you caption.",
+    prompt:"Help me turn this customer feedback into a social media post that builds trust. The customer said: \"[PASTE THEIR REVIEW OR MESSAGE HERE]\". My business is [BUSINESS NAME]. Write a caption that shares their experience authentically, adds my voice as the business owner, and ends with a subtle call to action. Keep it genuine — not salesy."
   },
   AM: {
     group:'AMs', groupLabel:'Attacking Midfielders', role:'Problem-Solving Content',
@@ -579,7 +706,10 @@ const CONTENT = {
       "Why should I choose you over the rest?",
       "How does your process actually work?"
     ],
-    insight:"Stop selling. Start solving."
+    insight:"Stop selling. Start solving.",
+    frequency:"3–4× per week — this is where you earn the right to sell",
+    example:"\"3 things people always ask me before booking\" or \"Here's exactly what happens after you place an order with us.\"",
+    prompt:"Write a social media post that answers a common question my customers ask before buying. My business is [BUSINESS TYPE]. A question I get asked a lot is: \"[COMMON CUSTOMER QUESTION]\". Answer it clearly and helpfully in 100–200 words. Make it educational, not salesy. End with a soft CTA like 'Save this for later' or 'Drop a comment if you have more questions.'"
   },
   ST: {
     group:'ST', groupLabel:'Striker', role:'Sales Content',
@@ -592,7 +722,10 @@ const CONTENT = {
       "Product and service launches",
       "Offers and deals"
     ],
-    insight:"The best businesses educate first. Sell second."
+    insight:"The best businesses educate first. Sell second.",
+    frequency:"1× per week max — earn the sale with the other 10 posts first",
+    example:"\"New arrivals just dropped. Limited stock. DM 'ORDER' to claim yours before they're gone.\"",
+    prompt:"Write a high-converting social media sales post for my business. My business is [BUSINESS TYPE]. I'm promoting [PRODUCT OR SERVICE]. The price is [PRICE]. The key benefit is [MAIN BENEFIT]. Create urgency with [LIMITED STOCK / TIME OFFER / LAUNCH]. Write a punchy caption under 100 words with a clear CTA. Don't be too pushy — confident and direct works better."
   }
 };
 
@@ -666,6 +799,29 @@ function showPanel(key, triggerEl) {
     <div class="panel-insight" style="border-color:${c.color};color:${c.color}">
       ${c.insight}
     </div>
+    <div class="panel-meta">
+      <div class="panel-meta-row">
+        <span class="panel-meta-label">⏱ Frequency</span>
+        <span class="panel-meta-val">${c.frequency}</span>
+      </div>
+      <div class="panel-meta-row">
+        <span class="panel-meta-label">💡 Example</span>
+        <span class="panel-meta-val">${c.example}</span>
+      </div>
+    </div>
+    <div class="panel-prompt-block">
+      <div class="panel-prompt-header">
+        <span class="panel-prompt-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Gemini / AI Prompt
+        </span>
+        <button class="panel-copy-btn" onclick="copyPrompt(this)" data-prompt="${c.prompt.replace(/"/g,'&quot;')}">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <p class="panel-prompt-text">${c.prompt}</p>
+    </div>
   `;
 
   panel.appendChild(div);
@@ -676,6 +832,19 @@ function showPanel(key, triggerEl) {
   if(window.innerWidth <= 768) {
     setTimeout(() => panel.scrollIntoView({behavior:'smooth', block:'start'}), 100);
   }
+}
+
+/* ── COPY PROMPT ────────────────────────────────────── */
+function copyPrompt(btn) {
+  const text = btn.getAttribute('data-prompt');
+  navigator.clipboard.writeText(text).then(() => {
+    btn.classList.add('copied');
+    btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Copied!`;
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy`;
+    }, 2000);
+  });
 }
 
 /* ── BREAKDOWN CARDS ───────────────────────────────── */
