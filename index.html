@@ -530,6 +530,28 @@ section{position:relative;z-index:2}
   font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
   padding:.3rem .75rem;border-radius:100px;
 }
+.case-concept{
+  position:absolute;top:1.5rem;right:1.5rem;
+  background:rgba(251,146,60,.1);border:1px solid rgba(251,146,60,.28);color:#FB923C;
+  font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:.3rem .75rem;border-radius:100px;
+}
+.case-live{
+  position:absolute;top:1.5rem;right:1.5rem;
+  background:rgba(34,211,149,.1);border:1px solid rgba(34,211,149,.28);color:#22D395;
+  font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:.3rem .75rem .3rem .6rem;border-radius:100px;
+  display:flex;align-items:center;gap:.4rem;
+}
+.case-live::before{
+  content:'';width:6px;height:6px;border-radius:50%;background:#22D395;
+  box-shadow:0 0 6px #22D395;
+  animation:live-pulse 1.8s ease-in-out infinite;
+}
+@keyframes live-pulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.4;transform:scale(.7)}
+}
 .case-body{padding:1.75rem 2rem 2rem}
 .case-client{font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
 .case-title{font-family:var(--font-d);font-size:1.3rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.75rem}
@@ -757,6 +779,153 @@ footer{
   </div>
 </div>
 
+<!-- WORK -->
+<section id="work">
+  <div class="section-inner">
+    <div class="section-label reveal">Selected Work</div>
+    <h2 class="section-title reveal">Projects that<br><em>speak for themselves</em></h2>
+    <div class="work-grid">
+
+      <div class="case-card reveal">
+        <div class="case-thumb">
+          <div class="case-thumb-bg"><img src="diamond-pure.png" alt="Diamond Pure website screenshot" style="width:100%;height:100%;object-fit:cover;object-position:top"></div>
+          <div class="case-logo-badge">Diamond Pure</div>
+          <span class="case-live">Live</span>
+        </div>
+        <div class="case-body">
+          <div class="case-client">Harare &amp; Johannesburg · FMCG</div>
+          <div class="case-title">Premium Water &amp; Ice Brand Website</div>
+          <div class="case-desc">A prestige digital presence for Diamond Pure's premium water and ice products — clean, cool, and conversion-focused. Built to communicate quality at first glance.</div>
+          <div class="case-foot">
+            <div class="case-tags">
+              <span class="case-tag">Web Design</span><span class="case-tag">Development</span><span class="case-tag">Brand</span>
+            </div>
+            <a href="https://diamondpure.org" target="_blank" rel="noopener" class="case-link">Visit ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-card reveal">
+        <div class="case-thumb">
+          <div class="case-thumb-bg"><img src="gelato.png" alt="Dolcetti Gelato website screenshot" style="width:100%;height:100%;object-fit:cover;object-position:top"></div>
+          <div class="case-logo-badge">Dolcetti Gelato</div>
+          <span class="case-live">Live</span>
+        </div>
+        <div class="case-body">
+          <div class="case-client">Harare · Artisan Food &amp; Beverage</div>
+          <div class="case-title">Artisan Italian Gelato Studio</div>
+          <div class="case-desc">A rich, flavour-forward website for Harare's finest gelato destination. Warm Italian atmosphere, appetising product photography, and a seamless digital menu experience.</div>
+          <div class="case-foot">
+            <div class="case-tags">
+              <span class="case-tag">Web Design</span><span class="case-tag">UI/UX</span><span class="case-tag">Food &amp; Bev</span>
+            </div>
+            <a href="https://dolcetti.co.zw" target="_blank" rel="noopener" class="case-link">Visit ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-card reveal">
+        <div class="case-thumb">
+          <div class="case-thumb-bg"><img src="om-city-designs.png" alt="OM City Designs website screenshot" style="width:100%;height:100%;object-fit:cover;object-position:top"></div>
+          <div class="case-logo-badge">OM City Designs</div>
+          <span class="case-live">Live</span>
+        </div>
+        <div class="case-body">
+          <div class="case-client">Harare · Architecture &amp; Design</div>
+          <div class="case-title">Architecture Studio Portfolio</div>
+          <div class="case-desc">A bold, editorial portfolio for OM City Designs — Harare's progressive architecture studio. Grid-driven layouts that let the built work take centre stage.</div>
+          <div class="case-foot">
+            <div class="case-tags">
+              <span class="case-tag">Portfolio</span><span class="case-tag">Architecture</span><span class="case-tag">Editorial</span>
+            </div>
+            <a href="https://www.omcitydesigns.co.zw" target="_blank" rel="noopener" class="case-link">Visit ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-card reveal">
+        <div class="case-thumb">
+          <div class="case-thumb-bg"><img src="french-kiss.png" alt="French Kiss Bridal website screenshot" style="width:100%;height:100%;object-fit:cover;object-position:top"></div>
+          <div class="case-logo-badge">French Kiss Bridal</div>
+          <span class="case-live">Live</span>
+        </div>
+        <div class="case-body">
+          <div class="case-client">Harare · Bridal &amp; Fashion</div>
+          <div class="case-title">Luxury Bridal Boutique Website</div>
+          <div class="case-desc">An elegant digital presence for Harare's premier bridal boutique — soft, romantic, and conversion-focused. Designed to capture the emotion of the moment and turn visitors into bookings.</div>
+          <div class="case-foot">
+            <div class="case-tags">
+              <span class="case-tag">Web Design</span><span class="case-tag">E-Commerce</span><span class="case-tag">Bridal</span>
+            </div>
+            <a href="https://frenchkissbridal.com" target="_blank" rel="noopener" class="case-link">Visit ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-card reveal">
+        <div class="case-thumb" style="background:linear-gradient(135deg,#08080F 0%,#12121F 60%,#1A1A2D 100%);display:flex;align-items:center;justify-content:center">
+          <div style="text-align:center;padding:1.5rem">
+            <div style="font-family:var(--font-d);font-size:clamp(2.5rem,6vw,5rem);font-weight:700;color:#fff;letter-spacing:.04em;line-height:1">4<span style="color:#4D6FFF">·</span>2<span style="color:#4D6FFF">·</span>3<span style="color:#4D6FFF">·</span>1</div>
+            <div style="font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(208,208,232,.4);margin-top:.6rem;font-family:var(--font-b)">Content Formation</div>
+          </div>
+        </div>
+        <div class="case-body">
+          <div class="case-client">sean365 · Content Strategy</div>
+          <div class="case-title">The 4·2·3·1 Content Formation</div>
+          <div class="case-desc">A social media strategy built like a football formation. Interactive pitch where every position maps to a content type — from visibility to sales. Click any player to reveal their role.</div>
+          <div class="case-foot">
+            <div class="case-tags">
+              <span class="case-tag">Strategy</span><span class="case-tag">Interactive</span><span class="case-tag">Social Media</span>
+            </div>
+            <a href="4231.html" class="case-link">Explore ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Batanai Construction -->
+      <div class="case-card reveal">
+        <div class="case-thumb">
+          <div class="case-thumb-bg"><img src="construction.png" alt="Batanai Construction website screenshot" style="width:100%;height:100%;object-fit:cover;object-position:top"></div>
+          <div class="case-logo-badge">Batanai Construction</div>
+          <span class="case-concept">Concept</span>
+        </div>
+        <div class="case-body">
+          <div class="case-client">Harare · Construction &amp; Engineering</div>
+          <div class="case-title">Batanai Construction Website</div>
+          <div class="case-desc">A bold, high-impact website for a Grade A Zimbabwean contractor. Oversized type, full-bleed construction photography, and a strong "We Build Zimbabwe, Together" brand voice.</div>
+          <div class="case-foot">
+            <div class="case-tags">
+              <span class="case-tag">Web Design</span><span class="case-tag">Concept</span><span class="case-tag">Construction</span>
+            </div>
+            <a href="https://webcraft365.github.io/batanai-construction/index.html" target="_blank" rel="noopener" class="case-link">Preview ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ironwood Athletic Club -->
+      <div class="case-card reveal">
+        <div class="case-thumb">
+          <div class="case-thumb-bg"><img src="gym.png" alt="Ironwood Athletic Club website screenshot" style="width:100%;height:100%;object-fit:cover;object-position:top"></div>
+          <div class="case-logo-badge">Ironwood Athletic Club</div>
+          <span class="case-concept">Concept</span>
+        </div>
+        <div class="case-body">
+          <div class="case-client">Harare · Fitness &amp; Wellness</div>
+          <div class="case-title">Ironwood Athletic Club Website</div>
+          <div class="case-desc">Premium gym brand and website for a Harare fitness community. Dark industrial aesthetic with acid yellow-green accents, class schedules, membership tiers, and a "Join Now" conversion flow.</div>
+          <div class="case-foot">
+            <div class="case-tags">
+              <span class="case-tag">Web Design</span><span class="case-tag">Concept</span><span class="case-tag">Fitness</span>
+            </div>
+            <a href="https://webcraft365.github.io/gym-website/" target="_blank" rel="noopener" class="case-link">Preview ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- SERVICES -->
 <section id="services">
   <div class="section-inner">
@@ -793,109 +962,6 @@ footer{
         <div class="svc-title">Good Vibes</div>
         <div class="svc-desc">Not just a website — a feeling. Every project gets the same care: tight typography, intentional motion, and the kind of finish that makes clients proud to share their URL.</div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- WORK -->
-<section id="work">
-  <div class="section-inner">
-    <div class="section-label reveal">Selected Work</div>
-    <h2 class="section-title reveal">Projects that<br><em>speak for themselves</em></h2>
-    <div class="work-grid">
-
-      <div class="case-card reveal">
-        <div class="case-thumb">
-          <div class="case-thumb-bg"><img src="diamond-pure.png" alt="Diamond Pure website screenshot" style="width:100%;height:100%;object-fit:cover;object-position:top"></div>
-          <div class="case-logo-badge">Diamond Pure</div>
-        </div>
-        <div class="case-body">
-          <div class="case-client">Harare &amp; Johannesburg · FMCG</div>
-          <div class="case-title">Premium Water &amp; Ice Brand Website</div>
-          <div class="case-desc">A prestige digital presence for Diamond Pure's premium water and ice products — clean, cool, and conversion-focused. Built to communicate quality at first glance.</div>
-          <div class="case-foot">
-            <div class="case-tags">
-              <span class="case-tag">Web Design</span><span class="case-tag">Development</span><span class="case-tag">Brand</span>
-            </div>
-            <a href="https://diamondpure.org" target="_blank" rel="noopener" class="case-link">Visit ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="case-card reveal">
-        <div class="case-thumb">
-          <div class="case-thumb-bg"><img src="gelato.png" alt="Dolcetti Gelato website screenshot" style="width:100%;height:100%;object-fit:cover;object-position:top"></div>
-          <div class="case-logo-badge">Dolcetti Gelato</div>
-        </div>
-        <div class="case-body">
-          <div class="case-client">Harare · Artisan Food &amp; Beverage</div>
-          <div class="case-title">Artisan Italian Gelato Studio</div>
-          <div class="case-desc">A rich, flavour-forward website for Harare's finest gelato destination. Warm Italian atmosphere, appetising product photography, and a seamless digital menu experience.</div>
-          <div class="case-foot">
-            <div class="case-tags">
-              <span class="case-tag">Web Design</span><span class="case-tag">UI/UX</span><span class="case-tag">Food &amp; Bev</span>
-            </div>
-            <a href="https://dolcetti.co.zw" target="_blank" rel="noopener" class="case-link">Visit ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="case-card reveal">
-        <div class="case-thumb">
-          <div class="case-thumb-bg"><img src="om-city-designs.png" alt="OM City Designs website screenshot" style="width:100%;height:100%;object-fit:cover;object-position:top"></div>
-          <div class="case-logo-badge">OM City Designs</div>
-        </div>
-        <div class="case-body">
-          <div class="case-client">Harare · Architecture &amp; Design</div>
-          <div class="case-title">Architecture Studio Portfolio</div>
-          <div class="case-desc">A bold, editorial portfolio for OM City Designs — Harare's progressive architecture studio. Grid-driven layouts that let the built work take centre stage.</div>
-          <div class="case-foot">
-            <div class="case-tags">
-              <span class="case-tag">Portfolio</span><span class="case-tag">Architecture</span><span class="case-tag">Editorial</span>
-            </div>
-            <a href="https://www.omcitydesigns.co.zw" target="_blank" rel="noopener" class="case-link">Visit ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="case-card reveal">
-        <div class="case-thumb">
-          <div class="case-thumb-bg"><img src="french-kiss.png" alt="French Kiss Bridal website screenshot" style="width:100%;height:100%;object-fit:cover;object-position:top"></div>
-          <div class="case-logo-badge">French Kiss Bridal</div>
-        </div>
-        <div class="case-body">
-          <div class="case-client">Harare · Bridal &amp; Fashion</div>
-          <div class="case-title">Luxury Bridal Boutique Website</div>
-          <div class="case-desc">An elegant digital presence for Harare's premier bridal boutique — soft, romantic, and conversion-focused. Designed to capture the emotion of the moment and turn visitors into bookings.</div>
-          <div class="case-foot">
-            <div class="case-tags">
-              <span class="case-tag">Web Design</span><span class="case-tag">E-Commerce</span><span class="case-tag">Bridal</span>
-            </div>
-            <a href="https://frenchkissbridal.com" target="_blank" rel="noopener" class="case-link">Visit ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="case-card reveal">
-        <div class="case-thumb" style="background:linear-gradient(135deg,#08080F 0%,#12121F 60%,#1A1A2D 100%);display:flex;align-items:center;justify-content:center">
-          <div style="text-align:center;padding:1.5rem">
-            <div style="font-family:var(--font-d);font-size:clamp(2.5rem,6vw,5rem);font-weight:700;color:#fff;letter-spacing:.04em;line-height:1">4<span style="color:#4D6FFF">·</span>2<span style="color:#4D6FFF">·</span>3<span style="color:#4D6FFF">·</span>1</div>
-            <div style="font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(208,208,232,.4);margin-top:.6rem;font-family:var(--font-b)">Content Formation</div>
-          </div>
-        </div>
-        <div class="case-body">
-          <div class="case-client">sean365 · Content Strategy</div>
-          <div class="case-title">The 4·2·3·1 Content Formation</div>
-          <div class="case-desc">A social media strategy built like a football formation. Interactive pitch where every position maps to a content type — from visibility to sales. Click any player to reveal their role.</div>
-          <div class="case-foot">
-            <div class="case-tags">
-              <span class="case-tag">Strategy</span><span class="case-tag">Interactive</span><span class="case-tag">Social Media</span>
-            </div>
-            <a href="4231.html" class="case-link">Explore ↗</a>
-          </div>
-        </div>
-      </div>
-
     </div>
   </div>
 </section>
